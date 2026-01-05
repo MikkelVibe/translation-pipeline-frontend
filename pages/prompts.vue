@@ -297,7 +297,7 @@ onMounted(async () => {
 const loadPrompts = async () => {
   try {
     const response = await api.getPrompts()
-    prompts.value = response.data
+    prompts.value = response
     
     // Auto-select first prompt if none selected
     if (prompts.value.length > 0 && !selectedPrompt.value) {
@@ -353,11 +353,11 @@ const savePrompt = async () => {
       // Update in list
       const index = prompts.value.findIndex(p => p.id === editingPrompt.value!.id)
       if (index !== -1) {
-        prompts.value[index] = response.data
+        prompts.value[index] = response
       }
       
       // Update selected prompt
-      selectedPrompt.value = response.data
+      selectedPrompt.value = response
     } else {
       // Create new prompt
       const response = await api.createPrompt({
@@ -365,8 +365,8 @@ const savePrompt = async () => {
         content: formData.content,
       })
       
-      prompts.value.push(response.data)
-      selectedPrompt.value = response.data
+      prompts.value.push(response)
+      selectedPrompt.value = response
     }
 
     closeModal()

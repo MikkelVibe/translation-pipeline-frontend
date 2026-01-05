@@ -415,7 +415,7 @@ const loadJobDetails = async () => {
   loading.value = true
   try {
     const jobResponse = await api.getJob(jobId.value)
-    job.value = jobResponse.data
+    job.value = jobResponse
     
     // Load items and errors in parallel
     await Promise.all([loadItems(), loadErrors()])

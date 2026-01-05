@@ -216,8 +216,8 @@ const loadData = async () => {
       api.getDashboardMetrics(),
       api.getDashboardCharts(),
     ])
-    metrics.value = metricsResponse.data
-    chartData.value = chartsResponse.data
+    metrics.value = metricsResponse
+    chartData.value = chartsResponse
   } catch (error) {
     console.error('Failed to load dashboard data:', error)
   } finally {

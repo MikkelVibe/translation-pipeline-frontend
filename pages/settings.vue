@@ -216,7 +216,7 @@ onMounted(async () => {
 const loadSettings = async () => {
   try {
     const response = await api.getSettings()
-    Object.assign(settings, response.data)
+    Object.assign(settings, response)
   } catch (error) {
     console.error('Failed to load settings:', error)
   } finally {
@@ -227,7 +227,7 @@ const loadSettings = async () => {
 const loadLanguages = async () => {
   try {
     const response = await api.getLanguages()
-    languages.value = response.data
+    languages.value = response
   } catch (error) {
     console.error('Failed to load languages:', error)
   }
@@ -260,7 +260,7 @@ const addLanguage = async () => {
       code: newLanguage.code,
       name: newLanguage.name,
     })
-    languages.value.push(response.data)
+    languages.value.push(response)
     showAddLanguage.value = false
     newLanguage.code = ''
     newLanguage.name = ''

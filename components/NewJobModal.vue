@@ -142,7 +142,7 @@ onMounted(async () => {
 const loadLanguages = async () => {
   try {
     const response = await api.getLanguages()
-    languages.value = response.data
+    languages.value = response
   } catch (err) {
     console.error('Failed to load languages:', err)
   }
@@ -151,7 +151,7 @@ const loadLanguages = async () => {
 const loadPrompts = async () => {
   try {
     const response = await api.getPrompts()
-    prompts.value = response.data
+    prompts.value = response
   } catch (err) {
     console.error('Failed to load prompts:', err)
   }
@@ -170,14 +170,14 @@ const handleSubmit = async () => {
       .map(id => id.trim())
       .filter(id => id.length > 0)
 
-    const response = await api.createJob({
+    const job = await api.createJob({
       source_lang_id: form.source_lang_id as number,
       target_lang_id: form.target_lang_id as number,
       prompt_id: form.prompt_id as number,
       product_ids: productIds.length > 0 ? productIds : undefined,
     })
 
-    emit('created', response.data)
+    emit('created', job)
   } catch (err: any) {
     error.value = err?.data?.message || 'Failed to create job. Please try again.'
     console.error('Failed to create job:', err)

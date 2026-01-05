@@ -142,11 +142,6 @@ export interface PaginatedResponse<T> {
   to?: number | null
 }
 
-// Single item response wrapper
-export interface DataResponse<T> {
-  data: T
-}
-
 // API error response
 export interface ApiError {
   message: string

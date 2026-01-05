@@ -287,7 +287,7 @@ const loadJobs = async () => {
 const loadLanguages = async () => {
   try {
     const response = await api.getLanguages()
-    languages.value = response.data
+    languages.value = response
   } catch (error) {
     console.error('Failed to load languages:', error)
   }
@@ -309,9 +309,20 @@ const navigateToJob = (id: number) => {
 }
 
 const handleJobCreated = (job: Job) => {
-  jobs.value = [job, ...jobs.value]
   showNewJobModal.value = false
-  router.push(`/jobs/${job.id}`)
+  
+  if (job?.id) {
+    jobs.value = [job, ...jobs.value]
+    router.push(`/jobs/${job.id}`)
+  } else {
+    // If job ID is missing, reload the jobs list and navigate to the first one
+    console.warn('Job created but ID missing from response, reloading jobs list')
+    loadJobs().then(() => {
+      if (jobs.value.length > 0) {
+        router.push(`/jobs/${jobs.value[0].id}`)
+      }
+    })
+  }
 }
 
 const getLanguageLabel = (job: Job) => {

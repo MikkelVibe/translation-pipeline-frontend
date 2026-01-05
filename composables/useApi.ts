@@ -7,7 +7,6 @@ import type {
   DashboardMetrics,
   ChartData,
   PaginatedResponse,
-  DataResponse,
   CreateJobRequest,
   PromptRequest,
   LanguageRequest,
@@ -34,10 +33,10 @@ export const useApi = () => {
 
   // Dashboard
   const getDashboardMetrics = () => 
-    fetchApi<DataResponse<DashboardMetrics>>('/dashboard/metrics')
+    fetchApi<DashboardMetrics>('/dashboard/metrics')
 
   const getDashboardCharts = () => 
-    fetchApi<DataResponse<ChartData>>('/dashboard/charts')
+    fetchApi<ChartData>('/dashboard/charts')
 
   // Jobs
   const getJobs = (params?: { status?: string; language?: string; page?: number; per_page?: number }) => {
@@ -52,7 +51,7 @@ export const useApi = () => {
   }
 
   const getJob = (id: number) => 
-    fetchApi<DataResponse<Job>>(`/jobs/${id}`)
+    fetchApi<Job>(`/jobs/${id}`)
 
   const getJobItems = (jobId: number, params?: { page?: number; per_page?: number }) => {
     const query = new URLSearchParams()
@@ -73,23 +72,23 @@ export const useApi = () => {
   }
 
   const createJob = (data: CreateJobRequest) =>
-    fetchApi<DataResponse<Job>>('/jobs', {
+    fetchApi<Job>('/jobs', {
       method: 'POST',
       body: data,
     })
 
   // Languages
   const getLanguages = () => 
-    fetchApi<DataResponse<Language[]>>('/languages')
+    fetchApi<Language[]>('/languages')
 
   const createLanguage = (data: LanguageRequest) =>
-    fetchApi<DataResponse<Language>>('/languages', {
+    fetchApi<Language>('/languages', {
       method: 'POST',
       body: data,
     })
 
   const updateLanguage = (id: number, data: LanguageRequest) =>
-    fetchApi<DataResponse<Language>>(`/languages/${id}`, {
+    fetchApi<Language>(`/languages/${id}`, {
       method: 'PUT',
       body: data,
     })
@@ -101,19 +100,19 @@ export const useApi = () => {
 
   // Prompts
   const getPrompts = () => 
-    fetchApi<DataResponse<Prompt[]>>('/prompts')
+    fetchApi<Prompt[]>('/prompts')
 
   const getPrompt = (id: number) =>
-    fetchApi<DataResponse<Prompt>>(`/prompts/${id}`)
+    fetchApi<Prompt>(`/prompts/${id}`)
 
   const createPrompt = (data: PromptRequest) =>
-    fetchApi<DataResponse<Prompt>>('/prompts', {
+    fetchApi<Prompt>('/prompts', {
       method: 'POST',
       body: data,
     })
 
   const updatePrompt = (id: number, data: PromptRequest) =>
-    fetchApi<DataResponse<Prompt>>(`/prompts/${id}`, {
+    fetchApi<Prompt>(`/prompts/${id}`, {
       method: 'PUT',
       body: data,
     })
@@ -125,10 +124,10 @@ export const useApi = () => {
 
   // Settings
   const getSettings = () => 
-    fetchApi<DataResponse<Settings>>('/app-settings')
+    fetchApi<Settings>('/app-settings')
 
   const updateSettings = (data: SettingsUpdateRequest) =>
-    fetchApi<DataResponse<Settings>>('/app-settings', {
+    fetchApi<Settings>('/app-settings', {
       method: 'PUT',
       body: data,
     })
